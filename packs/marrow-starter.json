@@ -12,7 +12,7 @@
   "banner": "https://marrowmc.com/media/standalone-sunset-solas.webp",
   "versions": [
     {
-      "version": "0.1.0",
+      "version": "0.0.1",
       "mc": "26.4.1",
       "released": "2026-12-24",
       "notes": "Initial curated pack list.",
@@ -21,15 +21,15 @@
       "mods": [
         {
           "id": "vessel",
-          "version": "0.1.0"
+          "version": "0.0.1"
         },
         {
           "id": "jei",
-          "version": "0.1.0"
+          "version": "0.0.1"
         },
         {
           "id": "bloodstream",
-          "version": "0.1.0"
+          "version": "0.0.1"
         }
       ]
     }

@@ -12,7 +12,7 @@
   "banner": "https://marrowmc.com/media/factory-cross-mod-poster.webp",
   "versions": [
     {
-      "version": "0.1.0",
+      "version": "0.0.1",
       "mc": "26.4.1",
       "released": "2026-12-24",
       "notes": "Initial curated pack list.",
@@ -21,27 +21,27 @@
       "mods": [
         {
           "id": "mekanism",
-          "version": "0.1.0"
+          "version": "0.0.1"
         },
         {
           "id": "enderio",
-          "version": "0.1.0"
+          "version": "0.0.1"
         },
         {
           "id": "refinedstorage",
-          "version": "0.1.0"
+          "version": "0.0.1"
         },
         {
           "id": "laserio",
-          "version": "0.1.0"
+          "version": "0.0.1"
         },
         {
           "id": "jei",
-          "version": "0.1.0"
+          "version": "0.0.1"
         },
         {
           "id": "vessel",
-          "version": "0.1.0"
+          "version": "0.0.1"
         }
       ]
     }

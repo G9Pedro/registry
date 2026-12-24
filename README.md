@@ -10,6 +10,10 @@ Authors host their own release files on GitHub, Codeberg, or GitLab. This repo h
 2. Upload the file(s) to a GitHub, Codeberg, or GitLab release.
 3. Open [marrowmc.com/submit](https://marrowmc.com/submit/) to generate a single-file PR (`mods/<id>.json` or `packs/<id>.json`).
 
+### Versioning
+
+While Marrow is early, Marrow itself and every mod and pack use `0.0.x` (`0.0.1`, `0.0.2`, `0.0.3`, ...) and release independently.
+
 ### Review rules
 
 - **New mods and packs:** Reviewed and merged manually so nobody squats a name.
