@@ -30,7 +30,8 @@ Every deploy of `marrowmc.com` publishes minified, CDN-cached JSON:
 |---|---|
 | `GET https://marrowmc.com/registry/v1/index.json` | Compact catalog for search and grids (no full descriptions or version histories) |
 | `GET https://marrowmc.com/registry/v1/mods/<id>.json` | Full mod entry and all versions |
-| `GET https://marrowmc.com/registry/v1/packs/<id>.json` | Full pack entry and pinned mod lists |
+| `GET https://marrowmc.com/registry/v1/packs/<id>.json` | Full pack entry, pinned mod lists, and optional `recommended_shader` |
+| `GET https://marrowmc.com/registry/v1/shaders/<id>.json` | Native Bloodstream shader entry (inline `look` params; no legacy Iris/OptiFine zips) |
 | `GET https://marrowmc.com/registry/v1/runtime.json` | Supported Minecraft, Blood, and Marrow ABI metadata |
 
 ### Caching and network IO
@@ -45,6 +46,8 @@ Every deploy of `marrowmc.com` publishes minified, CDN-cached JSON:
 - `marrow://install/mod/<id>` (optional `@<version>`)
 - `marrow://install/pack/<id>` (optional `@<version>`)
 - `marrow://install/shared?name=<name>&mods=<id1>,<id2>`
+- `marrow://install/shader/<id>` (installs into shared `<MARROW_HOME>/shaders/looks/<id>.json` for every pack)
+- `marrow://install/shader-look?name=<name>&warmth=...&exposure=...&bloom=...&contrast=...&saturation=...&fog=...&vignette=...&tonemap=aces`
 
 ### User consent rule (required)
 

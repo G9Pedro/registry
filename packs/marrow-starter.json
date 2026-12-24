@@ -10,6 +10,7 @@
   "official": true,
   "mc": "26.4.1",
   "banner": "https://marrowmc.com/media/standalone-sunset-solas.webp",
+  "recommended_shader": "violet-glow",
   "versions": [
     {
       "version": "0.0.1",

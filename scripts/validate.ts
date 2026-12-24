@@ -47,6 +47,28 @@ const MAX_CODE_BYTES = 64 * 1024 * 1024;
 const MAX_ZIP_ENTRIES = 16384;
 const MAX_ZIP_RATIO = 100;
 const FORBIDDEN_EXTS = [".dll", ".so", ".dylib", ".exe", ".class", ".jar", ".wasm"];
+const ALLOWED_TONEMAPS = new Set(["aces", "agx", "neutral"]);
+const LOOK_PARAM_BOUNDS: Record<string, [number, number]> = {
+  warmth: [-0.8, 0.8],
+  exposure: [0.5, 2.0],
+  bloom: [0.0, 1.5],
+  contrast: [0.7, 1.5],
+  saturation: [0.0, 1.8],
+  fog: [0.0, 1.5],
+  vignette: [0.0, 1.0],
+};
+// Gate full native shader packs until the Vulkan/Metal bloodstream-v1 format is locked.
+const NATIVE_SHADER_PACKS_OPEN = false;
+
+export function isLegacyIrisShaderPath(name: string): boolean {
+  const lower = name.toLowerCase();
+  const base = lower.slice(lower.lastIndexOf("/") + 1);
+  if (base === "shaders.properties" || base === "block.properties" || base === "entity.properties") return true;
+  if (/^(gbuffers_[a-z0-9_]+|composited*|deferredd*|final|shadow|shadowcompd*|prepared*).(vsh|fsh|gsh|csh)$/.test(base)) {
+    return true;
+  }
+  return false;
+}
 
 // ---------------------------------------------------------------------------
 // Minimal, exact BLAKE3-256 (standard unkeyed mode, zero dependencies)
@@ -378,7 +400,78 @@ function validateMod(obj: any, fileId: string, errs: string[]): void {
   }
 }
 
-function validatePack(obj: any, fileId: string, modIds: Set<string>, errs: string[]): void {
+function validateLookParams(params: any, ctx: string, errs: string[]): void {
+  if (!params || typeof params !== "object" || Array.isArray(params)) {
+    errs.push(`${ctx}: params must be an object`);
+    return;
+  }
+  for (const [k, val] of Object.entries(params)) {
+    if (k === "tonemap") {
+      if (typeof val !== "string" || !ALLOWED_TONEMAPS.has(val)) {
+        errs.push(`${ctx}: invalid tonemap '${String(val)}'`);
+      }
+      continue;
+    }
+    const bounds = LOOK_PARAM_BOUNDS[k];
+    if (!bounds) {
+      errs.push(`${ctx}: unknown look param '${k}'`);
+      continue;
+    }
+    if (typeof val !== "number" || !Number.isFinite(val) || val < bounds[0] || val > bounds[1]) {
+      errs.push(`${ctx}: param '${k}' must be a finite number in [${bounds[0]}, ${bounds[1]}]`);
+    }
+  }
+}
+
+function validateShader(obj: any, fileId: string, errs: string[]): void {
+  const ctx = `shaders/${fileId}.json`;
+  if (!obj || typeof obj !== "object") { errs.push(`${ctx}: must be a JSON object`); return; }
+  if (obj.schema !== 1) errs.push(`${ctx}: schema must be 1`);
+  if (obj.id !== fileId || !ID_RE.test(obj.id)) errs.push(`${ctx}: id must match filename and ${ID_RE}`);
+  if (typeof obj.name !== "string" || obj.name.trim().length < 2 || obj.name.length > 64) {
+    errs.push(`${ctx}: name must be 2..64 chars`);
+  }
+  if (typeof obj.summary !== "string" || obj.summary.trim().length < 8 || obj.summary.length > 160) {
+    errs.push(`${ctx}: summary must be 8..160 chars`);
+  }
+  if (obj.kind !== "look" && obj.kind !== "pack") {
+    errs.push(`${ctx}: kind must be 'look' or 'pack'`);
+  }
+  if (obj.kind === "pack" && !NATIVE_SHADER_PACKS_OPEN) {
+    errs.push(`${ctx}: full native shader packs (bloodstream-v1) are not open yet; submit a 'look' for now`);
+  }
+  if (typeof obj.author !== "string" || !obj.author.trim()) errs.push(`${ctx}: missing author`);
+  if (typeof obj.official !== "boolean") errs.push(`${ctx}: official must be boolean`);
+  if (!ALLOWED_LICENSES.has(obj.license)) errs.push(`${ctx}: unsupported SPDX license '${obj.license}'`);
+  if (obj.requires !== "bloodstream") errs.push(`${ctx}: requires must be 'bloodstream'`);
+  if (obj.before !== undefined && obj.before !== null && !isHttpsUrl(obj.before)) {
+    errs.push(`${ctx}: before must be an HTTPS URL or null`);
+  }
+  if (obj.after !== undefined && obj.after !== null && !isHttpsUrl(obj.after)) {
+    errs.push(`${ctx}: after must be an HTTPS URL or null`);
+  }
+  validateOwners(obj.owners, ctx, errs);
+  if (!Array.isArray(obj.versions) || obj.versions.length === 0) {
+    errs.push(`${ctx}: versions must be a non-empty array`);
+    return;
+  }
+  const seen = new Set<string>();
+  for (const v of obj.versions) {
+    const vc = `${ctx}@${v?.version}`;
+    if (typeof v?.version !== "string" || !SEMVER_RE.test(v.version)) errs.push(`${vc}: invalid semver`);
+    if (seen.has(v.version)) errs.push(`${vc}: duplicate version`);
+    seen.add(v.version);
+    if (typeof v.released !== "string" || !DATE_RE.test(v.released)) errs.push(`${vc}: released must be YYYY-MM-DD`);
+    if (obj.kind === "look") {
+      if (v.layers !== undefined) errs.push(`${vc}: looks are pure inline params and cannot have external layers`);
+      validateLookParams(v.params, vc, errs);
+    } else if (obj.kind === "pack") {
+      if (v.format !== "bloodstream-v1") errs.push(`${vc}: shader pack format must be 'bloodstream-v1' (no legacy Iris/OptiFine zips)`);
+    }
+  }
+}
+
+function validatePack(obj: any, fileId: string, modIds: Set<string>, shaderIds: Set<string>, errs: string[]): void {
   const ctx = `packs/${fileId}.json`;
   if (!obj || typeof obj !== "object") { errs.push(`${ctx}: must be a JSON object`); return; }
   if (obj.schema !== 1) errs.push(`${ctx}: schema must be 1`);
@@ -394,6 +487,11 @@ function validatePack(obj: any, fileId: string, modIds: Set<string>, errs: strin
   if (typeof obj.mc !== "string" || !obj.mc.trim()) errs.push(`${ctx}: missing mc`);
   if (obj.banner !== undefined && obj.banner !== null && !isHttpsUrl(obj.banner)) {
     errs.push(`${ctx}: banner must be an HTTPS URL or null`);
+  }
+  if (obj.recommended_shader !== undefined && obj.recommended_shader !== null) {
+    if (typeof obj.recommended_shader !== "string" || !shaderIds.has(obj.recommended_shader)) {
+      errs.push(`${ctx}: recommended_shader '${String(obj.recommended_shader)}' does not exist in shaders/`);
+    }
   }
   validateOwners(obj.owners, ctx, errs);
   if (!Array.isArray(obj.versions)) { errs.push(`${ctx}: versions must be an array`); return; }
@@ -480,6 +578,9 @@ function runSelfTest(): void {
   if (!isAllowedDownloadUrl("https://github.com/MarrowMC/laserio/releases/download/v0.1.0/a.marrow")) {
     throw new Error("expected github.com release URL to be allowed");
   }
+  if (!isLegacyIrisShaderPath("shaders/gbuffers_terrain.fsh")) throw new Error("expected gbuffers_terrain.fsh rejected");
+  if (!isLegacyIrisShaderPath("shaders/shaders.properties")) throw new Error("expected shaders.properties rejected");
+  if (isLegacyIrisShaderPath("shader.blood")) throw new Error("expected shader.blood allowed");
 }
 
 async function main(): Promise<void> {
@@ -501,9 +602,12 @@ async function main(): Promise<void> {
   const errs: string[] = [];
   const modsDir = "mods";
   const packsDir = "packs";
+  const shadersDir = "shaders";
   const modFiles = existsSync(modsDir) ? readdirSync(modsDir).filter((f) => f.endsWith(".json")).sort() : [];
   const packFiles = existsSync(packsDir) ? readdirSync(packsDir).filter((f) => f.endsWith(".json")).sort() : [];
+  const shaderFiles = existsSync(shadersDir) ? readdirSync(shadersDir).filter((f) => f.endsWith(".json")).sort() : [];
   const modIds = new Set(modFiles.map((f) => basename(f, ".json")));
+  const shaderIds = new Set(shaderFiles.map((f) => basename(f, ".json")));
 
   for (const f of modFiles) {
     const raw = readFileSync(join(modsDir, f), "utf8");
@@ -518,9 +622,19 @@ async function main(): Promise<void> {
     const raw = readFileSync(join(packsDir, f), "utf8");
     if (raw.includes("\u2014")) errs.push(`packs/${f}: contains em dash (U+2014)`);
     try {
-      validatePack(JSON.parse(raw), basename(f, ".json"), modIds, errs);
+      validatePack(JSON.parse(raw), basename(f, ".json"), modIds, shaderIds, errs);
     } catch (e: any) {
       errs.push(`packs/${f}: invalid JSON (${e.message})`);
+    }
+  }
+
+  for (const f of shaderFiles) {
+    const raw = readFileSync(join(shadersDir, f), "utf8");
+    if (raw.includes("\u2014")) errs.push(`shaders/${f}: contains em dash (U+2014)`);
+    try {
+      validateShader(JSON.parse(raw), basename(f, ".json"), errs);
+    } catch (e: any) {
+      errs.push(`shaders/${f}: invalid JSON (${e.message})`);
     }
   }
 
@@ -536,7 +650,7 @@ async function main(): Promise<void> {
     }
     for (const line of lines) {
       const [status, file] = line.split("\t");
-      const isEntry = /^(mods|packs)\/[a-z][a-z0-9-]{1,62}\.json$/.test(file ?? "");
+      const isEntry = /^(mods|packs|shaders)\/[a-z][a-z0-9-]{1,62}\.json$/.test(file ?? "");
       if (!isEntry) {
         autoMerge = false;
         reason = `touches non-entry file: ${file}`;
@@ -617,9 +731,9 @@ async function main(): Promise<void> {
   }
 
   if (jsonMode) {
-    console.log(JSON.stringify({ ok, auto_merge_eligible: autoMerge, reason, checked: modFiles.length + packFiles.length, errors: errs }));
+    console.log(JSON.stringify({ ok, auto_merge_eligible: autoMerge, reason, checked: modFiles.length + packFiles.length + shaderFiles.length, errors: errs }));
   } else if (ok) {
-    console.log(`ok: validated ${modFiles.length} mods and ${packFiles.length} packs (auto_merge_eligible=${autoMerge}: ${reason})`);
+    console.log(`ok: validated ${modFiles.length} mods, ${packFiles.length} packs, and ${shaderFiles.length} shaders (auto_merge_eligible=${autoMerge}: ${reason})`);
   } else {
     for (const e of errs) console.error(`error: ${e}`);
   }
