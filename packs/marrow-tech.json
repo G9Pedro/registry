@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "marrow-tech",
+  "name": "Marrow Tech",
+  "summary": "Every core automation and storage mod, wired together and ready to play.",
+  "owners": [
+    "Hona"
+  ],
+  "author": "MarrowMC",
+  "official": true,
+  "mc": "26.4.1",
+  "banner": "https://marrowmc.com/media/factory-cross-mod-poster.webp",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "mc": "26.4.1",
+      "released": "2026-12-24",
+      "notes": "Initial curated pack list.",
+      "yanked": false,
+      "allow_caps": [],
+      "mods": [
+        {
+          "id": "mekanism",
+          "version": "0.1.0"
+        },
+        {
+          "id": "enderio",
+          "version": "0.1.0"
+        },
+        {
+          "id": "refinedstorage",
+          "version": "0.1.0"
+        },
+        {
+          "id": "laserio",
+          "version": "0.1.0"
+        },
+        {
+          "id": "jei",
+          "version": "0.1.0"
+        },
+        {
+          "id": "vessel",
+          "version": "0.1.0"
+        }
+      ]
+    }
+  ]
+}

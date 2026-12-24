@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "vessel",
+  "name": "Vessel",
+  "summary": "All-in-one performance suite for smoother frames and faster chunks.",
+  "category": "utility",
+  "owners": [
+    "Hona"
+  ],
+  "author": "MarrowMC",
+  "official": true,
+  "license": "MIT",
+  "side": "both",
+  "repo": "https://github.com/MarrowMC/vessel",
+  "cover": "https://marrowmc.com/media/bench-marrow-mdi.webp",
+  "permissions": [
+    "Graphics & rendering",
+    "Read nearby world"
+  ],
+  "needs_pc_access": false,
+  "versions": []
+}

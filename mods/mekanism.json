@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "mekanism",
+  "name": "Mekanism",
+  "summary": "Ore processing, factories, generators, and multiblock reactors.",
+  "category": "tech",
+  "owners": [
+    "Hona"
+  ],
+  "author": "MarrowMC",
+  "official": true,
+  "license": "MIT",
+  "side": "both",
+  "repo": "https://github.com/MarrowMC/mekanism",
+  "upstream": {
+    "name": "Mekanism",
+    "repo": "mekanism/Mekanism",
+    "url": "https://github.com/mekanism/Mekanism",
+    "license": "MIT"
+  },
+  "cover": "https://marrowmc.com/media/mod-mekanism-windgen.webp",
+  "permissions": [
+    "Machines & blocks",
+    "Read & edit world",
+    "Graphics & models",
+    "On-screen UI",
+    "Multiplayer sync"
+  ],
+  "needs_pc_access": false,
+  "versions": []
+}

@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "laserio",
+  "name": "LaserIO",
+  "summary": "Route items, fluids, energy, and redstone through compact laser nodes.",
+  "category": "tech",
+  "owners": [
+    "Hona"
+  ],
+  "author": "MarrowMC",
+  "official": true,
+  "license": "MIT",
+  "side": "both",
+  "repo": "https://github.com/MarrowMC/laserio",
+  "upstream": {
+    "name": "LaserIO",
+    "repo": "Direwolf20-MC/LaserIO",
+    "url": "https://github.com/Direwolf20-MC/LaserIO",
+    "license": "MIT"
+  },
+  "cover": "https://marrowmc.com/media/standalone-laserio-beams.webp",
+  "permissions": [
+    "Machines & blocks",
+    "Read & edit world",
+    "Graphics & beams",
+    "On-screen UI",
+    "Multiplayer sync"
+  ],
+  "needs_pc_access": false,
+  "versions": []
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "echo",
+  "name": "Echo",
+  "summary": "Shared library for in-game field guides, catalogs, and mod add-ons.",
+  "category": "library",
+  "owners": [
+    "Hona"
+  ],
+  "author": "MarrowMC",
+  "official": true,
+  "license": "MIT",
+  "side": "both",
+  "repo": "https://github.com/MarrowMC/echo",
+  "cover": null,
+  "permissions": [
+    "On-screen UI",
+    "Read pack data"
+  ],
+  "needs_pc_access": false,
+  "versions": []
+}

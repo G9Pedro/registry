@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "id": "bloodstream",
+  "name": "Bloodstream",
+  "summary": "Built-in shader engine with 30 presets and a live in-game drawer.",
+  "category": "visuals",
+  "owners": [
+    "Hona"
+  ],
+  "author": "MarrowMC",
+  "official": true,
+  "license": "MIT",
+  "side": "client",
+  "repo": "https://github.com/MarrowMC/bloodstream",
+  "cover": "https://marrowmc.com/media/standalone-sunset-comp.webp",
+  "permissions": [
+    "Graphics & shaders",
+    "Read nearby world",
+    "On-screen UI",
+    "Keyboard shortcuts"
+  ],
+  "needs_pc_access": false,
+  "versions": []
+}

@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "id": "marrow-starter",
+  "name": "Marrow Starter",
+  "summary": "Vanilla Minecraft, faster, with recipe search and optional shaders.",
+  "owners": [
+    "Hona"
+  ],
+  "author": "MarrowMC",
+  "official": true,
+  "mc": "26.4.1",
+  "banner": "https://marrowmc.com/media/standalone-sunset-solas.webp",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "mc": "26.4.1",
+      "released": "2026-12-24",
+      "notes": "Initial curated pack list.",
+      "yanked": false,
+      "allow_caps": [],
+      "mods": [
+        {
+          "id": "vessel",
+          "version": "0.1.0"
+        },
+        {
+          "id": "jei",
+          "version": "0.1.0"
+        },
+        {
+          "id": "bloodstream",
+          "version": "0.1.0"
+        }
+      ]
+    }
+  ]
+}

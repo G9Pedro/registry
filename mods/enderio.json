@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "enderio",
+  "name": "Ender IO",
+  "summary": "Bundled conduits, alloy smelters, and compact automation machines.",
+  "category": "tech",
+  "owners": [
+    "Hona"
+  ],
+  "author": "MarrowMC",
+  "official": true,
+  "license": "MIT / CC0-1.0",
+  "side": "both",
+  "repo": "https://github.com/MarrowMC/enderio",
+  "upstream": {
+    "name": "Ender IO",
+    "repo": "Team-EnderIO/EnderIO",
+    "url": "https://github.com/Team-EnderIO/EnderIO",
+    "license": "CC0-1.0"
+  },
+  "cover": "https://marrowmc.com/media/mod-enderio-conduit.webp",
+  "permissions": [
+    "Machines & blocks",
+    "Read & edit world",
+    "Graphics & models",
+    "On-screen UI",
+    "Multiplayer sync"
+  ],
+  "needs_pc_access": false,
+  "versions": []
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "refinedstorage",
+  "name": "Refined Storage",
+  "summary": "One searchable digital network for all your items and fluids.",
+  "category": "tech",
+  "owners": [
+    "Hona"
+  ],
+  "author": "MarrowMC",
+  "official": true,
+  "license": "MIT",
+  "side": "both",
+  "repo": "https://github.com/MarrowMC/refinedstorage",
+  "upstream": {
+    "name": "Refined Storage 2",
+    "repo": "refinedmods/refinedstorage2",
+    "url": "https://github.com/refinedmods/refinedstorage2",
+    "license": "MIT"
+  },
+  "cover": "https://marrowmc.com/media/mod-rs2-blocks.webp",
+  "permissions": [
+    "Machines & blocks",
+    "Read & edit world",
+    "On-screen UI",
+    "Multiplayer sync"
+  ],
+  "needs_pc_access": false,
+  "versions": []
+}

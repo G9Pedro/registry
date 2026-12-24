@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "jei",
+  "name": "JEI",
+  "summary": "Look up every item, recipe, and use right beside your inventory.",
+  "category": "utility",
+  "owners": [
+    "Hona"
+  ],
+  "author": "MarrowMC",
+  "official": true,
+  "license": "MIT",
+  "side": "both",
+  "repo": "https://github.com/MarrowMC/jei",
+  "upstream": {
+    "name": "Just Enough Items",
+    "repo": "mezz/JustEnoughItems",
+    "url": "https://github.com/mezz/JustEnoughItems",
+    "license": "MIT"
+  },
+  "cover": "https://marrowmc.com/media/mod-jei-overlay.webp",
+  "permissions": [
+    "On-screen UI",
+    "Keyboard shortcuts",
+    "Read recipes"
+  ],
+  "needs_pc_access": false,
+  "versions": []
+}
