@@ -141,6 +141,7 @@ Mod {
     authors: ["G9Pedro"]
     repo: "https://github.com/G9Pedro/earshot"
     keeps_state: false
+    has_jobs: true
 }
 `;
 

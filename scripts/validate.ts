@@ -1063,10 +1063,11 @@ export function parseMarrowManifest(
         case "sdk":
           readString();
           break;
-        case "keeps_state": {
+        case "keeps_state":
+        case "has_jobs": {
           const w = readIdent();
           if (w !== "true" && w !== "false") {
-            throw new Error(`invalid keeps_state value at line ${fieldLine} (expected true or false)`);
+            throw new Error(`invalid ${key} value at line ${fieldLine} (expected true or false)`);
           }
           break;
         }
