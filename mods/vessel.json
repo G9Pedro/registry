@@ -43,8 +43,19 @@
           "urls": [
             "https://github.com/MarrowMC/vessel/releases/download/v0.0.1/vessel-0.0.1.marrow"
           ]
+        },
+        {
+          "kind": "clot-windows-x86_64",
+          "blake3": "bbdaaacb3983c1b90a4a1f56470af8fa7a2492f4a4c377eaeaf0f9e667f98856",
+          "size": 518784,
+          "sdk_schema_hash": "0x8609CD4896C848AF",
+          "marrow_version": "0.3.3",
+          "urls": [
+            "https://github.com/MarrowMC/registry/releases/download/clots-vessel-0.0.1-8609cd4896c8/vessel-0.0.1-windows-x86_64.clot"
+          ]
         }
-      ]
+      ],
+      "sdk_schema_hash": "0x8609CD4896C848AF"
     }
   ]
 }
