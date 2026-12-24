@@ -12,7 +12,7 @@ Authors host their own release files on GitHub, Codeberg, or GitLab. This repo h
 
 ### Versioning
 
-While Marrow is early, Marrow itself and every mod and pack use `0.0.x` (`0.0.1`, `0.0.2`, `0.0.3`, ...) and release independently.
+Marrow Core/SDK uses SemVer (patch-only `0.3.x` while early, decoupled from Minecraft's version; see [VERSIONING.md](https://github.com/MarrowMC/marrow/blob/main/site/docs/specs/VERSIONING.md)). Mods and packs version and release independently (starting at `0.0.x` while early) and declare their compatible Marrow SDK range with `sdk:` in `marrow.blood`.
 
 ### Review rules
 
