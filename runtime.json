@@ -5,20 +5,35 @@
   "world_data_version": 5141,
   "lwjgl": "3.4.3-mojang",
   "jdk": 25,
-  "blood": "0.0.19",
+  "blood": "0.0.22",
   "marrow_abi": 3,
   "host_abi": 1,
   "net_abi": 1,
   "sdk_version": 3,
   "sdk_schema_hash": "0x8609CD4896C848AF",
   "latest": {
-    "stable": "0.3.2"
+    "stable": "0.3.3"
   },
   "tracks": {
     "latest": "26.4.1",
     "lts": null
   },
   "releases": [
+    {
+      "tag": "v0.3.3",
+      "version": "0.3.3",
+      "channel": "stable",
+      "mc": "26.4.1",
+      "host": "26.4.1+1",
+      "blood": "0.0.22",
+      "jdk": 25,
+      "marrow_abi": 3,
+      "host_abi": 1,
+      "net_abi": 1,
+      "sdk_schema_hash": "0x8609CD4896C848AF",
+      "released": "2026-12-24",
+      "url": "https://github.com/MarrowMC/marrow/releases/tag/v0.3.3"
+    },
     {
       "tag": "v0.3.2",
       "version": "0.3.2",
