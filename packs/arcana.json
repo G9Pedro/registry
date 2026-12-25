@@ -20,7 +20,7 @@
       "version": "0.0.1",
       "mc": "26.4.1",
       "released": "2026-12-25",
-      "notes": "Arcana on its own. Contains bright, flashing light. Strong spells dig real craters and destroy most blocks in them. Tested in the game only on Windows.",
+      "notes": "Arcana on its own, with bright, flashing light. On a server, flashes can be full even if you chose reduced ones: if flashing light is a risk for you, don't use 0.0.1 on servers.",
       "yanked": false,
       "allow_caps": [],
       "mods": [
