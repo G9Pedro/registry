@@ -20,10 +20,14 @@
   },
   "cover": "https://marrowmc.com/media/mod-rs2-blocks.webp",
   "permissions": [
-    "Machines & blocks",
-    "Read & edit world",
+    "Change blocks & world",
+    "Read nearby world",
+    "Multiplayer sync",
+    "Machines & automation",
+    "Graphics & effects",
     "On-screen UI",
-    "Multiplayer sync"
+    "Keyboard & mouse input",
+    "Read mod assets"
   ],
   "needs_pc_access": false,
   "versions": [
@@ -596,6 +600,42 @@
         }
       ],
       "sdk_schema_hash": "0xA4A286F2EE2BEE32"
+    },
+    {
+      "version": "0.0.5",
+      "mc": "26.4.1",
+      "released": "2026-12-25",
+      "notes": "Match device slots with the server, stop handing out free disks and fallback cards, and return every item on break, leave and save; requires Marrow v0.3.7+ (sdk ^0.3.7); supersedes 0.0.4.",
+      "yanked": false,
+      "caps": [
+        "Machine",
+        "Render",
+        "WorldRead",
+        "WorldWrite",
+        "Hud",
+        "Input",
+        "Assets",
+        "Net"
+      ],
+      "needs_pc_access": false,
+      "layers": [
+        {
+          "kind": "code",
+          "blake3": "4d9a8f3f0cbef069f415b8f970ec809ab71df964dcc4a259d809f1735a41b720",
+          "size": 983503,
+          "urls": [
+            "https://github.com/MarrowMC/refinedstorage/releases/download/v0.0.5/refinedstorage-0.0.5.marrow"
+          ]
+        },
+        {
+          "kind": "assets",
+          "blake3": "9ec76447216ebe62d5f3ad8cfa0d6b1f8c0f44e5e32b4cec4670d936902fc85f",
+          "size": 1957295,
+          "urls": [
+            "https://github.com/MarrowMC/refinedstorage/releases/download/v0.0.5/refinedstorage-assets-9ec76447.zip"
+          ]
+        }
+      ]
     }
   ]
 }

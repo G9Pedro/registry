@@ -20,11 +20,14 @@
   },
   "cover": "https://marrowmc.com/media/mod-enderio-conduit.webp",
   "permissions": [
-    "Machines & blocks",
-    "Read & edit world",
-    "Graphics & models",
+    "Change blocks & world",
+    "Read nearby world",
+    "Multiplayer sync",
+    "Machines & automation",
+    "Graphics & effects",
     "On-screen UI",
-    "Multiplayer sync"
+    "Keyboard & mouse input",
+    "Read mod assets"
   ],
   "needs_pc_access": false,
   "versions": [
@@ -604,6 +607,42 @@
         }
       ],
       "sdk_schema_hash": "0xA4A286F2EE2BEE32"
+    },
+    {
+      "version": "0.0.6",
+      "mc": "26.4.1",
+      "released": "2026-12-25",
+      "notes": "Move items to and from vanilla containers, and stop losing or duplicating items on break, disconnect, swaps and conduit placement; requires Marrow v0.3.7+ (sdk ^0.3.7); supersedes 0.0.5.",
+      "yanked": false,
+      "caps": [
+        "Machine",
+        "Render",
+        "WorldRead",
+        "WorldWrite",
+        "Hud",
+        "Input",
+        "Assets",
+        "Net"
+      ],
+      "needs_pc_access": false,
+      "layers": [
+        {
+          "kind": "code",
+          "blake3": "72660e1f02a6c8f6304472285dfbf5c26973ad2b66749d4dc8983ac320f03a29",
+          "size": 1037846,
+          "urls": [
+            "https://github.com/MarrowMC/enderio/releases/download/v0.0.6/enderio-0.0.6.marrow"
+          ]
+        },
+        {
+          "kind": "assets",
+          "blake3": "221d9404a8cf31452a9390daeb0f2eeacb4b7db20610be4d193686fc5c83d20d",
+          "size": 3059759,
+          "urls": [
+            "https://github.com/MarrowMC/enderio/releases/download/v0.0.6/enderio-assets-221d9404.zip"
+          ]
+        }
+      ]
     }
   ]
 }
