@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "earshot",
   "name": "Earshot",
-  "summary": "Proximity voice chat: hear the players around you, with distance, direction and walls.",
+  "summary": "Proximity voice chat with distance, direction and walls. Monsters, parrots and sculk hear you too.",
   "category": "social",
   "owners": [
     "G9Pedro"
@@ -16,6 +16,7 @@
   "permissions": [
     "Use your microphone",
     "Play sound",
+    "Change blocks & world",
     "Read nearby world",
     "Multiplayer sync",
     "Save mod data",
@@ -200,6 +201,35 @@
         }
       ],
       "sdk_schema_hash": "0xA4A286F2EE2BEE32"
+    },
+    {
+      "version": "0.0.2",
+      "mc": "26.4.1",
+      "released": "2026-12-25",
+      "notes": "Creatures hear you, lightning rods are radios, goat horns are megaphones, parrots and monsters repeat people, and voices change with size, potions and water. Needs Marrow 0.3.7. Players on 0.0.1 cannot talk with 0.0.2, so update the server and everyone on it together.",
+      "yanked": false,
+      "caps": [
+        "Hud",
+        "Input",
+        "Net",
+        "WorldRead",
+        "WorldWrite",
+        "Save",
+        "Audio",
+        "Mic",
+        "Render"
+      ],
+      "needs_pc_access": false,
+      "layers": [
+        {
+          "kind": "code",
+          "blake3": "afb3a66b20e1500ae984f7afc513bbeda7360640276223bbe72db180f3741c91",
+          "size": 93076,
+          "urls": [
+            "https://github.com/G9Pedro/earshot/releases/download/v0.0.2/earshot-0.0.2.marrow"
+          ]
+        }
+      ]
     }
   ]
 }
