@@ -144,6 +144,31 @@ Mod {
     keeps_state: false
     has_jobs: true
     terrain_preview: false
+    has_services: true
+    description: "Proximity voice chat"
+    icon: "assets/earshot/icon.png"
+    homepage: "https://github.com/G9Pedro/earshot"
+    issues: "https://github.com/G9Pedro/earshot/issues"
+    parent: Parent { id: "suite", name: "Suite", badges: ["library"] }
+    badges: ["library"]
+    links: [Link { key: "modmenu.discord", url: "https://discord.gg/example" }, ("wiki", "https://example.com")]
+    contributors: ["Bob", Credit { name: "Carol", role: "Artist" }]
+    update_checker: false
+    has_config_screen: true
+    provides_config_for: ["helper"]
+    namespaces: ["earshot"]
+    commands: [
+        Command {
+            name: "earshot"
+            side: .Client
+            perm_level: 0
+            executable: true
+            children: [
+                "config",
+                Literal { name: "volume", children: [Arg { name: "pct", kind: .Int, min: 0, max: 200, executable: true }] },
+            ]
+        }
+    ]
 }
 `;
 
@@ -794,7 +819,7 @@ describe("categories (#41)", () => {
     validateMod(earshot, "earshot", errs);
     validateEntryPermissions(earshot, "mods/earshot.json", errs);
     expect(errs).toEqual([]);
-    expect(earshot.permissions).toEqual(derivePermissions(earshot.versions[0].caps));
+    expect(earshot.permissions).toEqual(derivePermissions(earshot.versions[earshot.versions.length - 1].caps));
   });
 });
 
