@@ -214,8 +214,15 @@ export function validateEntryPermissions(mod: any, ctx: string, errs: string[]):
       .join(", ")} (omit 'permissions' to derive automatically from caps, or include every canonical label)`
   );
 }
-const ID_RE = /^[a-z][a-z0-9-]{1,62}$/;
-const SEMVER_RE = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
+// The launcher refuses a whole entry file when one value in it breaks these rules.
+// Windows keeps names like "con" and "com1" for devices.
+const ID_RE = /^(?!(?:con|prn|aux|nul|com[1-9]|lpt[1-9])$)[a-z][a-z0-9-]{1,62}$/;
+// A version is also a file name: at most 64 characters, no dot at the end.
+const SEMVER_RE = /^(?=.{1,64}$)(?!.*\.$)(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
+const MAX_VERSIONS = 1023;
+const MAX_LAYERS = 63;
+const MAX_LAYER_URLS = 7;
+const MAX_PACK_MODS = 1023;
 const HEX64_RE = /^[0-9a-f]{64}$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const LOGIN_RE = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/;
@@ -1716,6 +1723,7 @@ export function isValidCompatSchemaHashes(raw: unknown): raw is string[] {
 
 export function isAllowedDownloadUrl(raw: unknown): boolean {
   if (typeof raw !== "string") return false;
+  if (/^https:\/\/[^/?#]*:/.test(raw)) return false; // no port, not even :443
   try {
     const u = new URL(raw);
     return u.protocol === "https:" && !u.username && !u.password && ALLOWED_HOSTS.has(u.hostname.toLowerCase());
@@ -1745,7 +1753,7 @@ export function isTrustedClotUrl(raw: unknown): boolean {
   const parts = rest.split("/");
   if (parts.length !== 2) return false;
   const [tag, file] = parts;
-  if (!tag || !file || tag === "." || file === ".") return false;
+  if (!/^[\w.+-]+$/.test(tag) || !/^[\w.+-]+$/.test(file) || tag === "." || file === ".") return false;
   return file.endsWith(".clot");
 }
 
@@ -1827,6 +1835,7 @@ export function validateMod(obj: any, fileId: string, errs: string[]): void {
   validateOwners(obj.owners, ctx, errs);
   if (!Array.isArray(obj.versions)) { errs.push(`${ctx}: versions must be an array`); return; }
 
+  if (obj.versions.length > MAX_VERSIONS) errs.push(`${ctx}: at most ${MAX_VERSIONS} versions`);
   const seen = new Set<string>();
   for (const v of obj.versions) {
     const vc = `${ctx}@${v?.version}`;
@@ -1872,9 +1881,11 @@ export function validateMod(obj: any, fileId: string, errs: string[]): void {
       errs.push(`${vc}: layers must be a non-empty array`);
       continue;
     }
+    if (v.layers.length > MAX_LAYERS) errs.push(`${vc}: at most ${MAX_LAYERS} layers`);
     let hasCode = false;
     const seenClot = new Set<string>();
     for (const l of v.layers) {
+      if (l?.urls?.length > MAX_LAYER_URLS) errs.push(`${vc}: at most ${MAX_LAYER_URLS} urls per layer`);
       const isClot = typeof l?.kind === "string" && CLOT_LAYER_KINDS.has(l.kind);
       if (!ALLOWED_LAYER_KINDS.has(l?.kind)) errs.push(`${vc}: invalid layer kind '${l?.kind}'`);
       if (l?.kind === "code") hasCode = true;
@@ -2089,7 +2100,7 @@ export function validateShader(
   }
 }
 
-function validatePack(obj: any, fileId: string, modIds: Set<string>, shaderIds: Set<string>, errs: string[]): void {
+export function validatePack(obj: any, fileId: string, modIds: Set<string>, shaderIds: Set<string>, errs: string[]): void {
   const ctx = `packs/${fileId}.json`;
   if (!obj || typeof obj !== "object") { errs.push(`${ctx}: must be a JSON object`); return; }
   if (obj.schema !== 1) errs.push(`${ctx}: schema must be 1`);
@@ -2124,6 +2135,7 @@ function validatePack(obj: any, fileId: string, modIds: Set<string>, shaderIds: 
       errs.push(`${vc}: mods must be a non-empty array`);
       continue;
     }
+    if (v.mods.length > MAX_PACK_MODS) errs.push(`${vc}: at most ${MAX_PACK_MODS} mods`);
     const seenMods = new Set<string>();
     for (const m of v.mods) {
       if (typeof m?.id !== "string" || !modIds.has(m.id)) {

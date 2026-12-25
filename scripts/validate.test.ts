@@ -26,6 +26,7 @@ import {
   scanZipSafety,
   validateEntryPermissions,
   validateMod,
+  validatePack,
   validateShader,
   verifyCodeArchive,
 } from "./validate.ts";
@@ -935,6 +936,43 @@ describe("canonical capability permissions (#42)", () => {
     expect(omitDiff.errors).toEqual([]);
     expect(omitDiff.autoMerge).toBe(true);
   });
+});
+
+test("an entry the launcher would refuse as a whole does not pass", () => {
+  const url = "https://github.com/alice/demo/releases/download/v0.0.1/demo.marrow";
+  const code = { kind: "code", blake3: "a".repeat(64), size: 128, urls: [url] };
+  const clotUrl = (tag: string) => `https://github.com/MarrowMC/registry/releases/download/${tag}/demo.clot`;
+  const clot = { kind: "clot-linux-x86_64", blake3: "b".repeat(64), size: 512, sdk_schema_hash: "0x8609CD4896C848AF" };
+  const passes = (version: object, count = 1, id = "demo") => {
+    const errs: string[] = [];
+    const versions = Array.from({ length: count }, (_, i) => makeVer({ version: `0.0.${i}`, layers: [code], ...version }));
+    validateMod(makeMod(versions, { id }), id, errs);
+    return errs.length === 0;
+  };
+  const packPasses = (count: number) => {
+    const mods = Array.from({ length: count }, (_, i) => ({ id: `m${i}`, version: "0.0.1" }));
+    const errs: string[] = [];
+    const pack = makeMod([{ version: "0.0.1", released: "2026-12-24", mods }], { id: "demo-pack", mc: "26.4.1" });
+    validatePack(pack, "demo-pack", new Set(mods.map((m) => m.id)), new Set(), errs);
+    return errs.length === 0;
+  };
+  const wrong: string[] = [];
+  const check = (rule: string, atLimit: boolean, over: boolean) => {
+    if (!atLimit) wrong.push(`${rule}: refused at the limit`);
+    if (over) wrong.push(`${rule}: accepted past the limit`);
+  };
+  for (const id of ["con", "nul", "com1", "lpt9"]) check(`id ${id}`, passes({}, 1, `${id}0`), passes({}, 1, id));
+  check("version length", passes({ version: `0.0.1-${"a".repeat(58)}` }), passes({ version: `0.0.1-${"a".repeat(59)}` }));
+  check("dot at the end of a version", passes({ version: "0.0.1-a.b" }), passes({ version: "0.0.1-a." }));
+  check("versions", passes({}, 1023), passes({}, 1024));
+  check("layers", passes({ layers: Array(63).fill(code) }), passes({ layers: Array(64).fill(code) }));
+  const urls = (n: number, u = url) => ({ layers: [{ ...code, urls: Array(n).fill(u) }] });
+  check("urls", passes(urls(7)), passes(urls(8)));
+  check("port", passes(urls(1)), passes(urls(1, url.replace(".com", ".com:443"))));
+  const tag = (t: string) => ({ layers: [code, { ...clot, urls: [clotUrl(t)] }] });
+  check("clot tag", passes(tag("a_1+b-2")), passes(tag("a!")));
+  check("mods in a pack", packPasses(1023), packPasses(1024));
+  expect(wrong).toEqual([]);
 });
 
 describe("signature shader validation", () => {
