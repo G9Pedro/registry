@@ -12,7 +12,7 @@
   "license": "MIT",
   "side": "both",
   "repo": "https://github.com/G9Pedro/arcana",
-  "cover": "https://raw.githubusercontent.com/G9Pedro/arcana/v0.0.1/media/arcana-dawnfall.webp",
+  "cover": "https://raw.githubusercontent.com/G9Pedro/arcana/v0.0.2/media/arcana-dawnfall.webp",
   "needs_pc_access": false,
   "about": [
     "Warning: the spells make bright, flashing light, which can trigger seizures in people with photosensitive epilepsy.",
@@ -35,19 +35,19 @@
   ],
   "shots": [
     {
-      "art": "https://raw.githubusercontent.com/G9Pedro/arcana/v0.0.1/media/arcana-dawnfall.webp",
+      "art": "https://raw.githubusercontent.com/G9Pedro/arcana/v0.0.2/media/arcana-dawnfall.webp",
       "title": "Dawnfall's seal, fully charged, at sunset"
     },
     {
-      "art": "https://raw.githubusercontent.com/G9Pedro/arcana/v0.0.1/media/arcana-noon.webp",
+      "art": "https://raw.githubusercontent.com/G9Pedro/arcana/v0.0.2/media/arcana-noon.webp",
       "title": "Noon, a small sun over a hillside"
     },
     {
-      "art": "https://raw.githubusercontent.com/G9Pedro/arcana/v0.0.1/media/arcana-storm.webp",
+      "art": "https://raw.githubusercontent.com/G9Pedro/arcana/v0.0.2/media/arcana-storm.webp",
       "title": "Stormcall in the rain"
     },
     {
-      "art": "https://raw.githubusercontent.com/G9Pedro/arcana/v0.0.1/media/arcana-undertow.webp",
+      "art": "https://raw.githubusercontent.com/G9Pedro/arcana/v0.0.2/media/arcana-undertow.webp",
       "title": "Undertow pulls in dropped items"
     }
   ],
@@ -320,6 +320,34 @@
         }
       ],
       "sdk_schema_hash": "0x0FDF12AB58B9DC26"
+    },
+    {
+      "version": "0.0.2",
+      "mc": "26.4.1",
+      "released": "2026-12-25",
+      "notes": "Fixes a problem where servers could give you full flashes even though you chose reduced ones. The server needs 0.0.2 too: if flashing light is a risk for you, don't play on a server that still has 0.0.1.",
+      "yanked": false,
+      "caps": [
+        "Render",
+        "Input",
+        "Hud",
+        "WorldRead",
+        "WorldWrite",
+        "Save",
+        "Audio",
+        "Net"
+      ],
+      "needs_pc_access": false,
+      "layers": [
+        {
+          "kind": "code",
+          "blake3": "79386a5676d5c9068d3c9ed197f64291e1bf9c7f8b95a0a9e63b7f9959c1a3ab",
+          "size": 164578,
+          "urls": [
+            "https://github.com/G9Pedro/arcana/releases/download/v0.0.2/arcana-0.0.2.marrow"
+          ]
+        }
+      ]
     }
   ]
 }
