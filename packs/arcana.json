@@ -14,7 +14,7 @@
   "author": "G9Pedro",
   "official": false,
   "mc": "26.4.1",
-  "banner": "https://raw.githubusercontent.com/G9Pedro/arcana/v0.0.1/media/arcana-dawnfall.webp",
+  "banner": "https://raw.githubusercontent.com/G9Pedro/arcana/v0.0.2/media/arcana-dawnfall.webp",
   "versions": [
     {
       "version": "0.0.1",
@@ -27,6 +27,20 @@
         {
           "id": "arcana",
           "version": "0.0.1"
+        }
+      ]
+    },
+    {
+      "version": "0.0.2",
+      "mc": "26.4.1",
+      "released": "2026-12-25",
+      "notes": "Arcana 0.0.2 fixes a problem where servers could give you full flashes even though you chose reduced ones. The server needs 0.0.2 too: if flashing light is a risk for you, don't play on a server that still has 0.0.1.",
+      "yanked": false,
+      "allow_caps": [],
+      "mods": [
+        {
+          "id": "arcana",
+          "version": "0.0.2"
         }
       ]
     }
