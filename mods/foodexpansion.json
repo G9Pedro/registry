@@ -18,7 +18,7 @@
     "url": "https://github.com/raulsmartin/Food-Expansion",
     "license": "MIT"
   },
-  "cover": "https://raw.githubusercontent.com/G9Pedro/marrow-foodexpansion/v0.0.1/docs/cover.webp",
+  "cover": "https://raw.githubusercontent.com/G9Pedro/marrow-foodexpansion/v0.0.2/docs/cover.webp",
   "needs_pc_access": false,
   "versions": [
     {
@@ -48,6 +48,37 @@
           "size": 51389,
           "urls": [
             "https://github.com/G9Pedro/marrow-foodexpansion/releases/download/v0.0.1/foodexpansion-assets-c254e3ff.zip"
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.0.2",
+      "mc": "26.4.1",
+      "released": "2026-12-27",
+      "notes": "All bowl foods use a new bowl drawn for this port, instead of Minecraft's.",
+      "yanked": false,
+      "caps": [
+        "WorldRead",
+        "WorldWrite",
+        "Save"
+      ],
+      "needs_pc_access": false,
+      "layers": [
+        {
+          "kind": "code",
+          "blake3": "7b2f1806b8a9ba61e252b2997afac3210d90dfc44c520aa25d16e20d588d4b3e",
+          "size": 22995,
+          "urls": [
+            "https://github.com/G9Pedro/marrow-foodexpansion/releases/download/v0.0.2/foodexpansion-0.0.2.marrow"
+          ]
+        },
+        {
+          "kind": "assets",
+          "blake3": "a530ac098e7069f493ed89f149d2acd30b87c93d98fd68bd7f87aa5f2e134145",
+          "size": 52477,
+          "urls": [
+            "https://github.com/G9Pedro/marrow-foodexpansion/releases/download/v0.0.2/foodexpansion-assets-a530ac09.zip"
           ]
         }
       ]
