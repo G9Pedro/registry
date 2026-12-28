@@ -139,6 +139,96 @@
           "urls": [
             "https://github.com/MarrowMC/registry/releases/download/clots-synapse-0.2.0-8eb14795d22b/synapse-0.2.0-macos-arm64.clot"
           ]
+        },
+        {
+          "kind": "clot-linux-x86_64",
+          "blake3": "a1bd5f2451e7a7baa036ad575663726e35ce9d742055f3d36cd133b3c5916286",
+          "size": 650880,
+          "sdk_schema_hash": "0xAE3D33F52FA318D6",
+          "sdk_op_counts": [
+            48,
+            28,
+            4,
+            22,
+            6,
+            178,
+            123,
+            244,
+            258,
+            6,
+            23,
+            22,
+            9,
+            11,
+            5,
+            6,
+            8
+          ],
+          "bmod_abi": 4,
+          "marrow_version": "0.3.21",
+          "urls": [
+            "https://github.com/MarrowMC/registry/releases/download/clots-synapse-0.2.0-ae3d33f52fa3/synapse-0.2.0-linux-x86_64.clot"
+          ]
+        },
+        {
+          "kind": "clot-windows-x86_64",
+          "blake3": "f9f01d38e7b64786fbc93ea8c2263cf9398c1b7715098bce3347644d3dcef178",
+          "size": 604096,
+          "sdk_schema_hash": "0xAE3D33F52FA318D6",
+          "sdk_op_counts": [
+            48,
+            28,
+            4,
+            22,
+            6,
+            178,
+            123,
+            244,
+            258,
+            6,
+            23,
+            22,
+            9,
+            11,
+            5,
+            6,
+            8
+          ],
+          "bmod_abi": 4,
+          "marrow_version": "0.3.21",
+          "urls": [
+            "https://github.com/MarrowMC/registry/releases/download/clots-synapse-0.2.0-ae3d33f52fa3/synapse-0.2.0-windows-x86_64.clot"
+          ]
+        },
+        {
+          "kind": "clot-macos-arm64",
+          "blake3": "ecbfa97b73d3b98b2a8677980105e6fef6764aa2cbb24c556c9d89601e4b3e4c",
+          "size": 633152,
+          "sdk_schema_hash": "0xAE3D33F52FA318D6",
+          "sdk_op_counts": [
+            48,
+            28,
+            4,
+            22,
+            6,
+            178,
+            123,
+            244,
+            258,
+            6,
+            23,
+            22,
+            9,
+            11,
+            5,
+            6,
+            8
+          ],
+          "bmod_abi": 4,
+          "marrow_version": "0.3.21",
+          "urls": [
+            "https://github.com/MarrowMC/registry/releases/download/clots-synapse-0.2.0-ae3d33f52fa3/synapse-0.2.0-macos-arm64.clot"
+          ]
         }
       ],
       "sdk_schema_hash": "0x8EB14795D22B66C3"
@@ -256,6 +346,96 @@
           "urls": [
             "https://github.com/MarrowMC/registry/releases/download/clots-synapse-0.2.1-8eb14795d22b/synapse-0.2.1-macos-arm64.clot"
           ]
+        },
+        {
+          "kind": "clot-linux-x86_64",
+          "blake3": "c2f912003c52f13a27b0c2c22f7e5982be7d36594296d5261032b8daef55cb5f",
+          "size": 632896,
+          "sdk_schema_hash": "0xAE3D33F52FA318D6",
+          "sdk_op_counts": [
+            48,
+            28,
+            4,
+            22,
+            6,
+            178,
+            123,
+            244,
+            258,
+            6,
+            23,
+            22,
+            9,
+            11,
+            5,
+            6,
+            8
+          ],
+          "bmod_abi": 4,
+          "marrow_version": "0.3.21",
+          "urls": [
+            "https://github.com/MarrowMC/registry/releases/download/clots-synapse-0.2.1-ae3d33f52fa3/synapse-0.2.1-linux-x86_64.clot"
+          ]
+        },
+        {
+          "kind": "clot-windows-x86_64",
+          "blake3": "c008c5933ea158156031f2c5157110944849b71383f4aae85b0e25a036778dbd",
+          "size": 585664,
+          "sdk_schema_hash": "0xAE3D33F52FA318D6",
+          "sdk_op_counts": [
+            48,
+            28,
+            4,
+            22,
+            6,
+            178,
+            123,
+            244,
+            258,
+            6,
+            23,
+            22,
+            9,
+            11,
+            5,
+            6,
+            8
+          ],
+          "bmod_abi": 4,
+          "marrow_version": "0.3.21",
+          "urls": [
+            "https://github.com/MarrowMC/registry/releases/download/clots-synapse-0.2.1-ae3d33f52fa3/synapse-0.2.1-windows-x86_64.clot"
+          ]
+        },
+        {
+          "kind": "clot-macos-arm64",
+          "blake3": "49cda9feaa08e807211d53e4c797d465d702c288d63dde067197773a145b9438",
+          "size": 616640,
+          "sdk_schema_hash": "0xAE3D33F52FA318D6",
+          "sdk_op_counts": [
+            48,
+            28,
+            4,
+            22,
+            6,
+            178,
+            123,
+            244,
+            258,
+            6,
+            23,
+            22,
+            9,
+            11,
+            5,
+            6,
+            8
+          ],
+          "bmod_abi": 4,
+          "marrow_version": "0.3.21",
+          "urls": [
+            "https://github.com/MarrowMC/registry/releases/download/clots-synapse-0.2.1-ae3d33f52fa3/synapse-0.2.1-macos-arm64.clot"
+          ]
         }
       ],
       "sdk_schema_hash": "0x8EB14795D22B66C3"
@@ -282,6 +462,96 @@
           "size": 106049,
           "urls": [
             "https://github.com/MarrowMC/synapse/releases/download/v0.2.2/synapse-0.2.2.marrow"
+          ]
+        },
+        {
+          "kind": "clot-linux-x86_64",
+          "blake3": "227a007a793c15fb80f44420004593a05dd351a0f2707bf3d5abd5212899415c",
+          "size": 688320,
+          "sdk_schema_hash": "0xAE3D33F52FA318D6",
+          "sdk_op_counts": [
+            48,
+            28,
+            4,
+            22,
+            6,
+            178,
+            123,
+            244,
+            258,
+            6,
+            23,
+            22,
+            9,
+            11,
+            5,
+            6,
+            8
+          ],
+          "bmod_abi": 4,
+          "marrow_version": "0.3.21",
+          "urls": [
+            "https://github.com/MarrowMC/registry/releases/download/clots-synapse-0.2.2-ae3d33f52fa3/synapse-0.2.2-linux-x86_64.clot"
+          ]
+        },
+        {
+          "kind": "clot-windows-x86_64",
+          "blake3": "2a8fe62e08b5763a8d3596209a95793f050c8ee51a38f061a04d165ccac0390c",
+          "size": 646080,
+          "sdk_schema_hash": "0xAE3D33F52FA318D6",
+          "sdk_op_counts": [
+            48,
+            28,
+            4,
+            22,
+            6,
+            178,
+            123,
+            244,
+            258,
+            6,
+            23,
+            22,
+            9,
+            11,
+            5,
+            6,
+            8
+          ],
+          "bmod_abi": 4,
+          "marrow_version": "0.3.21",
+          "urls": [
+            "https://github.com/MarrowMC/registry/releases/download/clots-synapse-0.2.2-ae3d33f52fa3/synapse-0.2.2-windows-x86_64.clot"
+          ]
+        },
+        {
+          "kind": "clot-macos-arm64",
+          "blake3": "9f59d79542fe0b7dc32ce58c52c599d383dbdff29ddea56561c4a3d93eecf497",
+          "size": 666304,
+          "sdk_schema_hash": "0xAE3D33F52FA318D6",
+          "sdk_op_counts": [
+            48,
+            28,
+            4,
+            22,
+            6,
+            178,
+            123,
+            244,
+            258,
+            6,
+            23,
+            22,
+            9,
+            11,
+            5,
+            6,
+            8
+          ],
+          "bmod_abi": 4,
+          "marrow_version": "0.3.21",
+          "urls": [
+            "https://github.com/MarrowMC/registry/releases/download/clots-synapse-0.2.2-ae3d33f52fa3/synapse-0.2.2-macos-arm64.clot"
           ]
         }
       ]
