@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "synapse",
   "name": "Synapse",
-  "summary": "In-game coding-agent Workbench with multi-thread chat, push-to-talk voice, isolated sky-grid workspace stages, and a chunked mega-structure builder.",
+  "summary": "Talk to coding agents as named NPCs in Minecraft. Send text or voice instructions, manage separate chats, and try mod changes in workspace stages.",
   "category": "utility",
   "owners": [
     "G9Pedro"
@@ -17,7 +17,7 @@
   "presses": [
     {
       "key": "J",
-      "does": "Open or close the right-docked Synapse Workbench"
+      "does": "Open or close Synapse Studio"
     },
     {
       "key": "R",
@@ -259,6 +259,32 @@
         }
       ],
       "sdk_schema_hash": "0x8EB14795D22B66C3"
+    },
+    {
+      "version": "0.2.2",
+      "mc": "26.4.1",
+      "released": "2026-12-28",
+      "notes": "Right-click a named NPC to talk to one of up to eight coding agents in your local world. Update the synapsed companion to 0.2.2 to use this feature.",
+      "yanked": false,
+      "caps": [
+        "WorldRead",
+        "WorldWrite",
+        "Input",
+        "Hud",
+        "Net",
+        "Mic"
+      ],
+      "needs_pc_access": false,
+      "layers": [
+        {
+          "kind": "code",
+          "blake3": "7ba855c94fbc7aacf31ac477bc29aafa17de51cdc8e4eb0dd41f43ebaeddd92d",
+          "size": 106049,
+          "urls": [
+            "https://github.com/MarrowMC/synapse/releases/download/v0.2.2/synapse-0.2.2.marrow"
+          ]
+        }
+      ]
     }
   ]
 }
