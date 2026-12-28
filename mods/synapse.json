@@ -51,6 +51,32 @@
           ]
         }
       ]
+    },
+    {
+      "version": "0.2.1",
+      "mc": "26.4.1",
+      "released": "2026-12-28",
+      "notes": "Rebuilds the Synapse UI in native neutral deepslate with a quiet live-only HUD and adds in-chat thread commands (/synapses #id and /synapses history). Drops the unused graphics capability.",
+      "yanked": false,
+      "caps": [
+        "WorldRead",
+        "WorldWrite",
+        "Input",
+        "Hud",
+        "Net",
+        "Mic"
+      ],
+      "needs_pc_access": false,
+      "layers": [
+        {
+          "kind": "code",
+          "blake3": "8c540b5b12e70b8d35df7c0df426690f38e8283bcf827367391447069d6ed382",
+          "size": 95763,
+          "urls": [
+            "https://github.com/MarrowMC/synapse/releases/download/v0.2.1/synapse-0.2.1.marrow"
+          ]
+        }
+      ]
     }
   ]
 }
