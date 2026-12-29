@@ -21,7 +21,7 @@
     },
     {
       "key": "R",
-      "does": "Hold for push-to-talk voice prompts"
+      "does": "Hold to talk, or double-tap for hands-free voice prompts"
     }
   ],
   "versions": [
@@ -552,6 +552,33 @@
           "marrow_version": "0.3.21",
           "urls": [
             "https://github.com/MarrowMC/registry/releases/download/clots-synapse-0.2.2-ae3d33f52fa3/synapse-0.2.2-macos-arm64.clot"
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.2.3",
+      "mc": "26.4.1",
+      "released": "2026-12-29",
+      "notes": "Adds a scrollable thread list with synced T3 Code threads, a Queue vs. Steer setting so prompts are never dropped while busy, double-tap R hands-free recording across open menus, and unlimited voice recording length. Update the synapsed companion to 0.2.3.",
+      "yanked": false,
+      "caps": [
+        "WorldRead",
+        "WorldWrite",
+        "Input",
+        "Hud",
+        "Net",
+        "Save",
+        "Mic"
+      ],
+      "needs_pc_access": false,
+      "layers": [
+        {
+          "kind": "code",
+          "blake3": "c4c0d66c9680918c00cc58600fe0b3b051cdc26942c3d096ff90616ff64c8d64",
+          "size": 112621,
+          "urls": [
+            "https://github.com/MarrowMC/synapse/releases/download/v0.2.3/synapse-0.2.3.marrow"
           ]
         }
       ]
