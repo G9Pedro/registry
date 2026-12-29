@@ -582,6 +582,34 @@
           ]
         }
       ]
+    },
+    {
+      "version": "0.2.4",
+      "mc": "26.4.1",
+      "released": "2026-12-29",
+      "notes": "Adds an optional orb look: agents can appear as floating orbs that show when they are listening, working, replying or have failed. Mannequins stay the default. Switch with /synapses look orb or the Look button in Studio. Update the synapsed companion to 0.2.4.",
+      "yanked": false,
+      "caps": [
+        "Render",
+        "WorldRead",
+        "WorldWrite",
+        "Input",
+        "Hud",
+        "Net",
+        "Save",
+        "Mic"
+      ],
+      "needs_pc_access": false,
+      "layers": [
+        {
+          "kind": "code",
+          "blake3": "92ce68ed5a48885b8e67e9af05966920b76d760f5d5d737a480781c2741dd59a",
+          "size": 119508,
+          "urls": [
+            "https://github.com/MarrowMC/synapse/releases/download/v0.2.4/synapse-0.2.4.marrow"
+          ]
+        }
+      ]
     }
   ]
 }
